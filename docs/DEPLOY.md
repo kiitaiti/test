@@ -41,6 +41,22 @@ git push -u origin main
 3. HTTPS（Let's Encrypt）は自動で発行されます
 4. `SITE_URL` 環境変数を本番ドメインにし、再デプロイ（`public/robots.txt` の Sitemap 行も同じURLにしてください）
 
+## 3.5 旧サイト（www.tryshome.co.jp）の統合
+
+ロードマップ資料の推奨どおり、旧サイトの全ページから `https://tryshome.com/` への **301リダイレクト** を設定してください（旧サイトのサーバー側で設定します）。
+主なページの対応先：
+
+| 旧URL | 新URL |
+| --- | --- |
+| /company.html | /company/ |
+| /business.html | /reform/ |
+| /news.html | /news/ |
+| /contact.html | /contact/ |
+| /access.html | /company/ |
+| /recruit.html | / |
+
+あわせて、Googleビジネスプロフィール・Instagram・TikTok・公式LINE・リフォームパーク・日本ツーバイフォー建築協会・LIXILリフォームネットのリンク先を `https://tryshome.com/` に変更してください。
+
 ## 4. お問い合わせフォーム（Netlify Forms）の有効化
 
 このサイトのフォームは Netlify Forms を使います。**Netlify 側で有効化しないと送信は失敗します**
