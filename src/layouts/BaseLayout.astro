@@ -14,6 +14,10 @@ interface Props {
   noindex?: boolean;
   /** トップページのみ true（ロード演出を有効化） */
   isHome?: boolean;
+  /** ページ固有の構造化データ（FAQPage など） */
+  jsonLd?: object[];
+  /** true のとき title をそのまま使う（サイト名を付けない） */
+  rawTitle?: boolean;
 }
 const {
   title,
@@ -22,9 +26,11 @@ const {
   ogType = 'website',
   noindex = false,
   isHome = false,
+  jsonLd = [],
+  rawTitle = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title}｜${site.brand}（${site.corp}）` : `${site.brand}｜東京都町田市のリフォーム会社（${site.corp}）`;
+const fullTitle = title && rawTitle ? title : title ? `${title}｜${site.brand}` : `${site.brand}｜東京都町田市のリフォーム会社（${site.corp}）`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
 ---
@@ -89,8 +95,13 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'HomeAndConstructionBusiness',
+      '@id': new URL('/#business', Astro.site).toString(),
       name: `${site.brand}（${site.corp}）`,
+      alternateName: [site.brand, site.corp],
+      description: site.description,
       url: Astro.site?.toString(),
+      logo: new URL('/ogp.png', Astro.site).toString(),
+      image: new URL('/ogp.png', Astro.site).toString(),
       telephone: site.tel,
       faxNumber: site.fax,
       address: {
@@ -102,8 +113,11 @@ const ogImageUrl = new URL(ogImage, Astro.site);
         addressCountry: 'JP',
       },
       areaServed: site.serviceAreaList,
-      sameAs: [site.instagram],
+      knowsAbout: ['フルリフォーム', '中古住宅リノベーション', '防音工事', '水回りリフォーム', '内装工事', '外壁塗装', '木造大工工事'],
+      sameAs: [site.instagram, site.tiktok, site.line],
+      ...(site.hours ? { openingHours: site.hours } : {}),
     })} />
+    {jsonLd.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...d })} />)}
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>

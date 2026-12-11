@@ -11,7 +11,7 @@ import { reformCategories } from '@/data/reform';
 import { priceByCategory } from '@/data/prices';
 import heroPhoto from '@/assets/photos/photo-bath.jpg';
 ---
-<BaseLayout title="リフォームメニュー" description="TRYS HOMEのリフォームメニュー。水回り・内装・屋根外壁塗装・エクステリア・大工造作・住宅設備など、住まいのお悩みに合わせてご相談いただけます。">
+<BaseLayout title="リフォームメニュー（フルリフォーム・リノベ・防音工事）｜町田市のTRYS HOME" rawTitle description="町田市のTRYS HOMEのメニュー一覧。中古住宅のフルリフォーム・間取り変更リノベーションから、大工技術を活かした防音工事、水回り・内装・屋根外壁塗装まで幅広く対応。現地調査・お見積り無料です。">
   <PageHero title="リフォームメニュー" en="REFORM MENU" image={heroPhoto} />
   <Breadcrumb items={[{ label: 'リフォームメニュー' }]} />
   <section class="section">
@@ -37,7 +37,7 @@ import heroPhoto from '@/assets/photos/photo-bath.jpg';
               <p class="item__lead">{c.lead}</p>
               <p class="item__text">{c.description}</p>
               <ul class="item__services">{c.services.slice(0, 4).map((s) => <li>{s}</li>)}</ul>
-              <a class="btn btn--outline" href={`/reform/${c.slug}/`}>{c.short}リフォームの詳細<span class="arrow"></span></a>
+              <a class="btn btn--outline" href={`/reform/${c.slug}/`}>{c.short}の詳細を見る<span class="arrow"></span></a>
             </div>
           </article>
           {priceByCategory(c.slug).length > 0 && (

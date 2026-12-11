@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // 本番URL。Netlify の環境変数 SITE_URL で上書きできます（例: https://www.tryshome.co.jp）
-const site = process.env.SITE_URL || 'https://www.tryshome.co.jp';
+const site = process.env.SITE_URL || 'https://tryshome.com';
 
 export default defineConfig({
   site,

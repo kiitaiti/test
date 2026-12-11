@@ -18,6 +18,7 @@ import photoRoof from '@/assets/photos/photo-roof.jpg';
 import photoDaiku from '@/assets/photos/photo-daiku.jpg';
 import photoAircon from '@/assets/photos/photo-aircon.jpg';
 import photoDining from '@/assets/photos/hero-dining.jpg';
+import photoLiving from '@/assets/photos/hero-living.jpg';
 
 export interface PriceItem {
   id: string;
@@ -41,6 +42,99 @@ export interface PriceItem {
 }
 
 export const priceItems: PriceItem[] = [
+  // ---- フルリフォーム・中古住宅リノベーション ----
+  {
+    id: 'full-house',
+    category: 'full-renovation',
+    catch: '内装も水回りも、家じゅうまるごと新しく',
+    name: '戸建てフルリフォーム',
+    spec: ['延床30坪程度・内装と水回り設備の全面改修', '間取り・仕様により変動'],
+    price: 8000000,
+    photo: photoLiving,
+    popular: true,
+  },
+  {
+    id: 'full-skeleton',
+    category: 'full-renovation',
+    catch: '骨組みから見直す、スケルトンリフォーム',
+    name: '戸建てスケルトンリフォーム',
+    spec: ['延床30坪程度・内部を解体して下地・断熱から再生', '耐震補強・断熱改修を含む場合'],
+    price: 15000000,
+    photo: photoDaiku,
+  },
+  {
+    id: 'full-mansion',
+    category: 'full-renovation',
+    catch: '中古マンションを自分好みの住まいに',
+    name: 'マンション フルリフォーム',
+    spec: ['専有面積70㎡程度・内装と水回りの全面改修', '管理規約により工事内容に制限あり'],
+    price: 6000000,
+    photo: photoDining,
+    popular: true,
+  },
+  {
+    id: 'ldk',
+    category: 'full-renovation',
+    catch: '和室とDKをつなげて広いLDKに',
+    name: '間取り変更リノベーション',
+    spec: ['間仕切り撤去・床・壁・天井の内装一新', '構造により補強が必要な場合あり'],
+    price: 3000000,
+    photo: photoLiving,
+  },
+  {
+    id: 'water4',
+    category: 'full-renovation',
+    catch: 'キッチン・浴室・トイレ・洗面をまとめて',
+    name: '水回り4点まるごとパック',
+    spec: ['システムキッチン・ユニットバス・トイレ・洗面台', 'まとめて工事することで工期と費用を抑えられます'],
+    price: 2000000,
+    photo: photoKitchen,
+    popular: true,
+  },
+
+  // ---- 防音工事 ----
+  {
+    id: 'uchimado',
+    category: 'soundproof',
+    catch: '窓からの騒音・冷気をまとめて対策',
+    name: '内窓（二重窓）設置',
+    spec: ['腰高窓1か所あたりの目安', '断熱・結露対策にも効果があります'],
+    price: 80000,
+  },
+  {
+    id: 'kabe-bouon',
+    category: 'soundproof',
+    catch: '隣の部屋への声・音漏れを抑える',
+    name: '壁の遮音強化',
+    spec: ['6畳の壁1面・遮音シート＋石膏ボード二重貼り', '内装仕上げ込み'],
+    price: 200000,
+  },
+  {
+    id: 'yuka-bouon',
+    category: 'soundproof',
+    catch: '子どもの足音・生活音の対策に',
+    name: '床の防音',
+    spec: ['6畳・防音下地＋床材の張り替え', 'マンションは管理規約の遮音等級に対応'],
+    price: 300000,
+  },
+  {
+    id: 'telework',
+    category: 'soundproof',
+    catch: 'Web会議も配信も、声を気にせず',
+    name: 'テレワーク・書斎の防音',
+    spec: ['4.5〜6畳・壁・天井・窓・ドアの防音', '求める性能により変動'],
+    price: 600000,
+  },
+  {
+    id: 'piano',
+    category: 'soundproof',
+    catch: 'ピアノ・楽器を気兼ねなく',
+    name: '楽器用オーダー防音室',
+    spec: ['6畳・ピアノ等の演奏を想定した本格防音', '楽器の種類・演奏時間帯により仕様を決定'],
+    price: 2000000,
+    popular: true,
+  },
+
   // ---- 水回り ----
   {
     id: 'toilet',
@@ -50,7 +144,6 @@ export const priceItems: PriceItem[] = [
     spec: ['便器・便座の交換', '既存便器の撤去・処分込み'],
     price: 150000,
     photo: photoToilet,
-    popular: true,
   },
   {
     id: 'toilet-interior',
@@ -88,7 +181,6 @@ export const priceItems: PriceItem[] = [
     spec: ['I型 間口2550mmの標準的な交換', '解体・処分・設備接続込み'],
     price: 700000,
     photo: photoKitchen,
-    popular: true,
   },
   {
     id: 'ih',
@@ -107,7 +199,6 @@ export const priceItems: PriceItem[] = [
     spec: ['間口750mmの標準的な交換', '既存洗面台の撤去・処分込み'],
     price: 150000,
     photo: photoWashstand,
-    popular: true,
   },
 
   // ---- 内装 ----
@@ -120,7 +211,6 @@ export const priceItems: PriceItem[] = [
     unit: '6畳',
     price: 120000,
     photo: photoFloor,
-    popular: true,
   },
   {
     id: 'cloth',
@@ -233,14 +323,6 @@ export const priceItems: PriceItem[] = [
     spec: ['壁1面の新設または撤去', '内装仕上げ込み（構造壁は不可の場合あり）'],
     price: 200000,
     photo: photoDaiku,
-  },
-  {
-    id: 'bouon',
-    category: 'daiku',
-    catch: '音を気にせず過ごせる部屋に',
-    name: '防音工事',
-    spec: ['6畳1室の壁・天井の防音', '求める性能により大きく変動'],
-    price: 600000,
   },
 
   // ---- 住宅設備 ----

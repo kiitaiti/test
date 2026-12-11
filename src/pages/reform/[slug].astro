@@ -10,12 +10,12 @@ import BeforeAfter from '@/components/BeforeAfter.astro';
 import WorkCard from '@/components/WorkCard.astro';
 import CtaSection from '@/components/CtaSection.astro';
 import PriceGrid from '@/components/PriceGrid.astro';
-import { reformCategories } from '@/data/reform';
+import { reformCategories, standardCategories } from '@/data/reform';
 import { priceByCategory } from '@/data/prices';
 import { getWorks, imgUrl, toArray } from '@/lib/microcms';
 
 export async function getStaticPaths() {
-  return reformCategories.map((c) => ({ params: { slug: c.slug }, props: { cat: c } }));
+  return standardCategories.map((c) => ({ params: { slug: c.slug }, props: { cat: c } }));
 }
 const { cat } = Astro.props;
 const idx = reformCategories.findIndex((c) => c.slug === cat.slug);

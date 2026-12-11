@@ -34,6 +34,8 @@ export interface WorkItem {
   category?: string[] | string | null;
   area?: string | null;
   buildingType?: string | null;
+  /** 築年数（例：築35年） */
+  buildingAge?: string | null;
   workContent: string;
   period?: string | null;
   cost?: string | null;
@@ -41,6 +43,14 @@ export interface WorkItem {
   afterImage?: MicroCMSImage | null;
   gallery?: MicroCMSImage[] | null;
   body?: string | null;
+  /** ご相談のきっかけ・お悩み（Before） */
+  concern?: string | null;
+  /** TRYS HOMEからのご提案・職人のポイント */
+  proposal?: string | null;
+  /** 施工後の変化とお客様の声 */
+  voice?: string | null;
+  /** 担当者・職人からの一言 */
+  staffComment?: string | null;
   featured?: boolean | null;
   publishedAt?: string;
   createdAt?: string;
