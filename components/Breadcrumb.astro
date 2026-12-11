@@ -1,0 +1,24 @@
+---
+interface Crumb { label: string; href?: string }
+interface Props { items: Crumb[] }
+const { items } = Astro.props;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'HOME', href: '/' }, ...items].map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(c.href, Astro.site).toString() } : {}),
+  })),
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <div class="container">
+    <ol>
+      <li><a href="/">HOME</a></li>
+      {items.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+    </ol>
+  </div>
+</nav>
